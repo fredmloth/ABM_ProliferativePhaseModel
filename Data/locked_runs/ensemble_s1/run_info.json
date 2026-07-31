@@ -1,0 +1,31 @@
+{
+  "run_id": "ensemble_s1",
+  "returncode": 0,
+  "overrides": {
+    "weight_m_to_m0": 0.843953,
+    "weight_m0_to_m1_PI": 0.973799,
+    "weight_m0_to_m1_AI": 0.396256,
+    "weight_m1_to_m2": 0.904181,
+    "weight_m1_to_m2_DAMPS": 0.103598,
+    "weight_f_to_mf": 0.080372,
+    "monocyte_recruitment_count": 11,
+    "p_phago": 0.062669,
+    "Dcpinf": 0.0712,
+    "Dcainf": 0.0617,
+    "Dcpdgf": 0.0739,
+    "Dcmmp": 0.0771,
+    "establishment_mcs": 250,
+    "annealing_mcs": 250,
+    "annealing_total_mcs": 500,
+    "field_settle_mcs": 2300,
+    "pct_fib": 35,
+    "pct_myo": 20,
+    "pct_mono": 2,
+    "pct_RM": 5,
+    "pct_M1": 15,
+    "pct_M2": 25,
+    "start_necrotic_healed": 0.2,
+    "seed": 1,
+    "steps": 41400
+  }
+}

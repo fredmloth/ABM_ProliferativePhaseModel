@@ -1,0 +1,163 @@
+<CompuCell3D Revision="20200821" Version="4.2.3">
+   
+   <Metadata>
+      
+      <!-- Basic properties simulation -->
+      <NumberOfProcessors>4</NumberOfProcessors>
+      <DebugOutputFrequency>100</DebugOutputFrequency>
+      <!-- <NonParallelModule Name="Potts"/> -->
+   </Metadata>
+   
+   <Potts>
+      
+      <!-- Basic properties of CPM (GGH) algorithm -->
+      <Dimensions x="200" y="200" z="1"/>
+      <Steps>60001</Steps>
+      <Temperature>30.0</Temperature> 
+      <NeighborOrder>2</NeighborOrder>
+      <Boundary_x>NoFlux</Boundary_x>
+      <Boundary_y>NoFlux</Boundary_y>
+      
+   </Potts>
+   
+   <Plugin Name="CellType">
+      
+      <!-- Listing all cell types in the simulation -->
+      <CellType TypeId="0" TypeName="Medium"/>
+      <CellType TypeId="1" TypeName="Fibroblast"/>
+      <CellType TypeId="2" TypeName="Myofibroblast"/>
+      <CellType TypeId="3" TypeName="Monocyte"/>
+      <CellType TypeId="4" TypeName="RMacrophage"/>
+      <CellType TypeId="5" TypeName="Macrophage1"/>
+      <CellType TypeId="6" TypeName="Macrophage2"/>
+      <CellType TypeId="8" TypeName="DeadCells" Freeze=""/>
+
+   </Plugin>
+   
+    
+   <Plugin Name="Surface"> 
+   
+   </Plugin>
+   
+   <Plugin Name="Volume">
+        
+   </Plugin>
+
+   
+   <Plugin Name="CenterOfMass">
+      
+      <!-- Module tracking center of mass of each cell -->
+   </Plugin>
+   
+  
+   <Plugin Name="PixelTracker">
+
+   <!-- Module tracking pixels of each cell -->
+   </Plugin>
+
+   <Plugin Name="NeighborTracker"/>
+
+   <Plugin Name="Contact">
+       <!-- Specification of adhesion energies -->
+       <!-- the higher it is the more the cell repel each other -->
+       <Energy Type1="Medium" Type2="Medium">10.0</Energy>
+       <Energy Type1="Medium" Type2="Fibroblast">10.0</Energy>
+       <Energy Type1="Medium" Type2="Myofibroblast">10.0</Energy>
+       <Energy Type1="Medium" Type2="Monocyte">10.0</Energy>
+       <Energy Type1="Medium" Type2="RMacrophage">10.0</Energy>
+       <Energy Type1="Medium" Type2="Macrophage1">10.0</Energy>
+       <Energy Type1="Medium" Type2="Macrophage2">10.0</Energy>
+
+       <Energy Type1="Fibroblast" Type2="Fibroblast">100.0</Energy> 
+       <Energy Type1="Fibroblast" Type2="Myofibroblast">50.0</Energy>
+       <Energy Type1="Fibroblast" Type2="Monocyte">100.0</Energy>
+       <Energy Type1="Fibroblast" Type2="RMacrophage">100.0</Energy>
+       <Energy Type1="Fibroblast" Type2="Macrophage1">100.0</Energy>
+       <Energy Type1="Fibroblast" Type2="Macrophage2">100.0</Energy>
+
+       <Energy Type1="Myofibroblast" Type2="Myofibroblast">100.0</Energy>
+       <Energy Type1="Myofibroblast" Type2="Monocyte">100.0</Energy>
+       <Energy Type1="Myofibroblast" Type2="RMacrophage">100.0</Energy>
+       <Energy Type1="Myofibroblast" Type2="Macrophage1">100.0</Energy>
+       <Energy Type1="Myofibroblast" Type2="Macrophage2">100.0</Energy>
+
+       <Energy Type1="Monocyte" Type2="Monocyte">100.0</Energy>
+       <Energy Type1="Monocyte" Type2="RMacrophage">100.0</Energy>
+       <Energy Type1="Monocyte" Type2="Macrophage1">100.0</Energy>
+       <Energy Type1="Monocyte" Type2="Macrophage2">100.0</Energy>
+
+       <Energy Type1="RMacrophage" Type2="RMacrophage">100.0</Energy>
+       <Energy Type1="RMacrophage" Type2="Macrophage1">100.0</Energy>
+       <Energy Type1="RMacrophage" Type2="Macrophage2">100.0</Energy>
+
+       <Energy Type1="Macrophage1" Type2="Macrophage1">100.0</Energy>
+       <Energy Type1="Macrophage1" Type2="Macrophage2">100.0</Energy>
+
+       <Energy Type1="Macrophage2" Type2="Macrophage2">100.0</Energy>
+
+       <!-- DeadCells: high contact energy with all types freezes pixels in place.
+            Value >> temperature (30) so acceptance probability ≈ 0. -->
+       <Energy Type1="DeadCells" Type2="Medium">100.0</Energy>
+       <Energy Type1="DeadCells" Type2="Fibroblast">100.0</Energy>
+       <Energy Type1="DeadCells" Type2="Myofibroblast">100.0</Energy>
+       <Energy Type1="DeadCells" Type2="Monocyte">100.0</Energy>
+       <Energy Type1="DeadCells" Type2="RMacrophage">100.0</Energy>
+       <Energy Type1="DeadCells" Type2="Macrophage1">10.0</Energy>
+       <Energy Type1="DeadCells" Type2="Macrophage2">100.0</Energy>
+       <Energy Type1="DeadCells" Type2="DeadCells">100.0</Energy>
+
+       <NeighborOrder>1</NeighborOrder>
+   </Plugin>
+   
+       
+    <Steppable Type="DiffusionSolverFE">
+        <DiffusionField Name="PDGF">
+            <DiffusionData>
+                <FieldName>PDGF</FieldName>
+                <GlobalDiffusionConstant>0.0</GlobalDiffusionConstant>
+                <GlobalDecayConstant>0.0</GlobalDecayConstant>
+            </DiffusionData>
+        </DiffusionField>
+        <DiffusionField Name="AI">
+            <DiffusionData>
+                <FieldName>AI</FieldName>
+                <GlobalDiffusionConstant>0.0</GlobalDiffusionConstant>
+                <GlobalDecayConstant>0.0</GlobalDecayConstant>
+            </DiffusionData>
+        </DiffusionField>
+        <DiffusionField Name="PI">
+            <DiffusionData>
+                <FieldName>PI</FieldName>
+                <GlobalDiffusionConstant>0.0</GlobalDiffusionConstant>
+                <GlobalDecayConstant>0.0</GlobalDecayConstant>
+            </DiffusionData>
+        </DiffusionField>
+        <DiffusionField Name="DAMPS">
+            <DiffusionData>
+                <FieldName>DAMPS</FieldName>
+                <GlobalDiffusionConstant>0.0</GlobalDiffusionConstant>
+                <GlobalDecayConstant>0.0</GlobalDecayConstant>
+            </DiffusionData>
+        </DiffusionField>
+    </Steppable>
+
+   <Plugin Name="Chemotaxis">
+       <ChemicalField Name="PDGF"></ChemicalField>
+       <ChemicalField Name="AI"></ChemicalField>
+       <ChemicalField Name="PI"></ChemicalField>
+       <ChemicalField Name="DAMPS"></ChemicalField>
+    </Plugin>
+
+    <Plugin Name="Secretion">
+    </Plugin>
+
+    <Plugin Name="Connectivity">
+
+       <Penalty>10000000</Penalty>
+    </Plugin>
+
+    <Plugin Name="ExternalPotential">
+    </Plugin>
+
+
+</CompuCell3D>

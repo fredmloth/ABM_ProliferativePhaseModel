@@ -1,0 +1,6 @@
+<Simulation version="4.2.3">
+   <XMLScript Type="XMLScript">Simulation/burn_wound.xml</XMLScript>
+   <PythonScript Type="PythonScript">Simulation/burn_wound.py</PythonScript>
+   <Resource Type="Python">Simulation/Parameters.py</Resource>
+   <Resource Type="Python">Simulation/burn_woundSteppables.py</Resource>
+</Simulation>

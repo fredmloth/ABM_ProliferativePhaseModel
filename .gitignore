@@ -1,0 +1,43 @@
+# Read-only reference / scratch folders (folder + all content)
+/Backup/
+/Research/
+/CrashFiles/
+/Endothelial/
+
+
+# Simulation outputs - ignore generated content, keep the folder itself
+/Results/*
+!/Results/.gitkeep
+/docs/*
+
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+
+CLAUDE.md
+
+# CC3D generated settings (regenerated per run)
+_settings.sqlite
+
+# ParallelRuns sandbox/output artifacts (regenerated per run_one.py call, never source).
+# The curated results actually used for the thesis figures are checked in under Data/ instead.
+/ParallelRuns/_runs*/
+/ParallelRuns/calibration/_calib_out*/
+/ParallelRuns/locked_runs_results/
+/ParallelRuns/locked_lattice_results/
+/ParallelRuns/_morris_out_B_locked/
+foldername.dat
+
+# macOS
+.DS_Store
+
+# Office lock/temp files
+~$*
+
+# Environment / secrets
+.env
+.env.*
+/.pytest_cache/
+/.claude/
